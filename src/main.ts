@@ -26,7 +26,9 @@ const sketch = (p: p5) => {
     p.draw = () => {
         p.background(127);
         p.fill(255, 255, 255);
-        const c = cube.rotate(rotation, 'z').rotate(rotation, 'y').rotate(rotation, 'x');
+
+        const translation = new Vec3D(0, SCREEN_SIZE*Math.sin(rotation)/4, 0);
+        const c = cube.rotate(rotation, 'z').rotate(rotation, 'y').rotate(rotation, 'x').translate(translation);
         const vertices = c.projectedVertices();
         const faces = c.getFaces();
         const faceNormals = faces.map((face) => c.getFaceNormal(face));
@@ -52,7 +54,7 @@ const sketch = (p: p5) => {
                 p.line(v.x, v.y, vertices[x].x, vertices[x].y);
             })
         }
-        
+
         rotation += rotationRate;
     };
 };
