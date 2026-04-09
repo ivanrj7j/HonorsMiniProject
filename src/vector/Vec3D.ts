@@ -67,4 +67,11 @@ export default class Vec3D{
     isEqual(b:Vec3D){
         return this.x == b.x && this.y == b.y && this.z == b.z;
     }
+
+    project(){
+        return {
+            x : this.x,
+            y : this.y
+        };
+    }
 }
